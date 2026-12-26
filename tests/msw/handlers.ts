@@ -614,6 +614,14 @@ export const handlers = [
       installPath: null,
     }),
   ),
+  http.post(`${TAURI_ENDPOINT}/get_clink_desktop_status`, () =>
+    success({
+      supported: true,
+      installed: false,
+      version: null,
+      installPath: null,
+    }),
+  ),
   http.post(`${TAURI_ENDPOINT}/get_hermes_memory`, async ({ request }) => {
     const { kind } = await withJson<{ kind: string }>(request);
     return success(kind === "user" ? "user profile" : "agent notes");
